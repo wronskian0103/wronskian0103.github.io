@@ -66,13 +66,13 @@
       background: var(--background);
       color: var(--text);
       font: inherit;
-      font-size: 1.1rem;
+      font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif;
+      font-size: 1.25rem;
       line-height: 1;
       cursor: pointer;
     }
     .theme-toggle:not([hidden]) { display: grid; place-items: center; }
     .theme-toggle:hover { background: var(--control-hover); }
-    .theme-toggle[aria-pressed="true"] { border-color: var(--link); color: var(--link); }
     a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
     a:hover { text-decoration-thickness: 2px; }
     a:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; }
@@ -107,7 +107,7 @@
           <a href="#contact">Contact</a>
         </nav>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode" hidden>
-          <span aria-hidden="true">🌙</span>
+          <span aria-hidden="true">☾</span>
         </button>
       </div>
     </header>
@@ -168,7 +168,7 @@
     function updateThemeToggle() {
       const dark = isDarkMode();
       themeToggle.setAttribute('aria-pressed', String(dark));
-      themeIcon.textContent = dark ? '☀️' : '🌙';
+      themeIcon.textContent = dark ? '☼' : '☾';
     }
 
     themeToggle.addEventListener('click', () => {
