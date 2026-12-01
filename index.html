@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juhyeok Choi | Personal Homepage</title>
+  <meta name="description" content="Juhyeok Choi is a PhD student at Seoul National University interested in large language models, bandit theory, diffusion, and surface reconstruction.">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('homepage-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {
+      // The device setting still applies when storage is unavailable.
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #fff;
+      --text: #222;
+      --muted: #555;
+      --divider: #ddd;
+      --link: #175b80;
+      --control-hover: #edf3f7;
+    }
+    @media screen {
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --background: #151719;
+        --text: #e7e9ec;
+        --muted: #b5bbc3;
+        --divider: #42474e;
+        --link: #8bc9ef;
+        --control-hover: #222930;
+      }
+    }
+    @media screen and (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        color-scheme: dark;
+        --background: #151719;
+        --text: #e7e9ec;
+        --muted: #b5bbc3;
+        --divider: #42474e;
+        --link: #8bc9ef;
+        --control-hover: #222930;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); font: 17px/1.75 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .page { width: min(100%, 820px); margin: 0 auto; padding: 64px 24px 36px; }
+    header { padding-bottom: 28px; border-bottom: 1px solid var(--divider); }
+    .profile { display: flex; align-items: center; justify-content: space-between; gap: clamp(12px, 4vw, 24px); margin-bottom: 18px; }
+    .profile-photo { display: block; flex: none; width: clamp(72px, 20vw, 108px); height: auto; border: 1px solid var(--divider); border-radius: 6px; }
+    h1 { margin: 0; font: 500 clamp(2.4rem, 7vw, 3.4rem)/1.15 Georgia, "Times New Roman", serif; letter-spacing: -0.035em; }
+    .subtitle { color: var(--muted); margin: 14px 0 0; }
+    .header-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 22px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.95rem; }
+    .theme-toggle { padding: 4px 10px; border: 1px solid var(--muted); border-radius: 6px; background: var(--background); color: var(--text); font: inherit; font-size: 0.9rem; cursor: pointer; }
+    .theme-toggle:hover { background: var(--control-hover); }
+    .theme-toggle[aria-pressed="true"] { border-color: var(--link); color: var(--link); }
+    a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; }
+    section { margin-top: 38px; scroll-margin-top: 24px; }
+    h2 { margin: 0 0 10px; font-size: 1.12rem; font-weight: 650; }
+    p { margin: 0 0 14px; }
+    footer { margin-top: 54px; padding-top: 18px; border-top: 1px solid var(--divider); color: var(--muted); font-size: 0.85rem; }
+    .skip-link { position: absolute; top: -100px; left: 16px; padding: 8px 14px; background: var(--background); }
+    .skip-link:focus { top: 12px; }
+    @media (max-width: 480px) { .page { padding-top: 40px; } }
+    @media print { .page { padding: 0; } .header-controls, .skip-link { display: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header>
+      <div class="profile">
+        <div>
+          <h1>Juhyeok Choi</h1>
+          <p class="subtitle">PhD student · Seoul National University</p>
+        </div>
+        <img class="profile-photo" src="image.jpg" alt="Portrait of Juhyeok Choi" width="900" height="1200">
+      </div>
+      <div class="header-controls">
+        <nav aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#research">Research</a>
+          <a href="#publications">Publications</a>
+          <a href="#notes">Notes</a>
+          <a href="#awards">Awards</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" hidden>Dark mode</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About</h2>
+        <p>I'm a PhD student at Seoul National University. My advisor is <a href="https://dabeenl.github.io/">Professor Dabeen Lee</a>.</p>
+        <!-- OPTIONAL: Upload cv.pdf to the repository, then remove the comment markers around the next line. -->
+        <!-- <p><a href="cv.pdf">Curriculum vitae (PDF)</a></p> -->
+      </section>
+
+      <section id="research" aria-labelledby="research-heading">
+        <h2 id="research-heading">Research</h2>
+        <p>I'm currently interested in large language models (LLMs), bandit theory, diffusion, and surface reconstruction.</p>
+      </section>
+
+      <section id="publications" aria-labelledby="publications-heading">
+        <h2 id="publications-heading">Publications</h2>
+        <!-- Example after uploading paper.pdf: <p><strong>Paper title</strong><br>Author names. Publication details.<br><a href="paper.pdf">PDF</a></p> -->
+      </section>
+
+      <section id="notes" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Notes</h2>
+        <p><a href="https://github.com/wronskian0103/Bandit_wiki_pages">Bandit Algorithms Wiki</a><br>
+          A study wiki based on Team 333's notes, with definitions, algorithms, theorems, and proofs.
+          The main reference is <cite>Bandit Algorithms</cite> by Tor Lattimore and Csaba Szepesvári (Cambridge University Press, 2020).</p>
+        <p><a href="https://github.com/wronskian0103/Algebra_wiki">Algebra Wiki</a><br>
+          Algebra I and II notes and study guides based on Professor Dohyeong Kim's 2025 graduate algebra lectures at Seoul National University.
+          Topics include groups, rings, fields, modules, and algebraic geometry.</p>
+      </section>
+
+      <section id="awards" aria-labelledby="awards-heading">
+        <h2 id="awards-heading">Awards</h2>
+        <p><strong>Outstanding Major Course Teaching Assistant Award (<span lang="ko">전공우수조교</span>)</strong><br>
+          Teaching assistant for Mathematical and Numerical Optimization · 2026-1 semester</p>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <p>Email: <a href="mailto:wrons13@snu.ac.kr">wrons13@snu.ac.kr</a></p>
+      </section>
+    </main>
+
+    <footer>Juhyeok Choi · Personal homepage</footer>
+  </div>
+  <script>
+    const root = document.documentElement;
+    const darkPreference = window.matchMedia('(prefers-color-scheme: dark)');
+    const themeToggle = document.getElementById('theme-toggle');
+
+    function isDarkMode() {
+      const theme = root.dataset.theme;
+      return theme ? theme === 'dark' : darkPreference.matches;
+    }
+
+    function updateThemeToggle() {
+      themeToggle.setAttribute('aria-pressed', String(isDarkMode()));
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = isDarkMode() ? 'light' : 'dark';
+      root.dataset.theme = nextTheme;
+      updateThemeToggle();
+      try {
+        localStorage.setItem('homepage-theme', nextTheme);
+      } catch {
+        // The button still works when storage is unavailable.
+      }
+    });
+
+    darkPreference.addEventListener('change', updateThemeToggle);
+    updateThemeToggle();
+    themeToggle.hidden = false;
+  </script>
+</body>
+</html>
